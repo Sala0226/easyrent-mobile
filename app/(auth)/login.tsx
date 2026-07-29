@@ -9,20 +9,20 @@ export default function LoginScreen() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { login } = useAuth();
 
-  async function handleLogin() {
-    if (!email || !password) {
-      Alert.alert('Erreur', 'Merci de remplir tous les champs');
-      return;
-    }
-    setIsSubmitting(true);
-    try {
-      await login(email, password);
-    } catch (error: any) {
-      Alert.alert('Erreur', error.response?.data?.message || 'Connexion impossible');
-    } finally {
-      setIsSubmitting(false);
-    }
+ async function handleLogin() {
+  if (!email || !password) {
+    Alert.alert('Erreur', 'Merci de remplir tous les champs');
+    return;
   }
+  setIsSubmitting(true);
+  try {
+    await login(email, password);
+  } catch (error: any) {
+    Alert.alert('Erreur', error.response?.data?.message || 'Connexion impossible');
+  } finally {
+    setIsSubmitting(false);
+  }
+}
 
   return (
     <View style={styles.container}>
