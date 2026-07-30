@@ -1,6 +1,6 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useCallback } from 'react';
 import { View, Text, FlatList, StyleSheet, ActivityIndicator, RefreshControl } from 'react-native';
-import { useRouter } from 'expo-router';
+import { useRouter, useFocusEffect } from 'expo-router';
 import { getProperties, Property } from '../../services/properties';
 import { PropertyCard } from '../../components/PropertyCard';
 import { useAuth } from '../../contexts/AuthContext';
@@ -24,9 +24,11 @@ export default function HomeScreen() {
     }
   }, []);
 
-  useEffect(() => {
-    loadProperties();
-  }, [loadProperties]);
+useFocusEffect(
+    useCallback(() => {
+      loadProperties();
+    }, [loadProperties])
+  );
 
   function handleRefresh() {
     setIsRefreshing(true);

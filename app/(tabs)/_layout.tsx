@@ -32,6 +32,13 @@ export default function TabsLayout() {
           tabBarIcon: ({ color, size }) => <Ionicons name="person" color={color} size={size} />,
         }}
       />
+      <Tabs.Screen
+  name="publish"
+  options={{
+    title: 'Publier',
+    tabBarIcon: ({ color, size }) => <Ionicons name="add-circle" color={color} size={size} />,
+  }}
+/>
     </Tabs>
   );
 }
