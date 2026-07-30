@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { AuthProvider, useAuth } from '../contexts/AuthContext';
+import { FavoritesProvider } from '../contexts/FavoritesContext';
 
 function RootLayoutNav() {
   const { user, isLoading } = useAuth();
@@ -21,17 +22,19 @@ function RootLayoutNav() {
 
   return (
     <Stack screenOptions={{ headerShown: false }}>
-  <Stack.Screen name="(auth)" />
-  <Stack.Screen name="(tabs)" />
-  <Stack.Screen name="property/[id]" options={{ headerShown: true }} />
-</Stack>
+      <Stack.Screen name="(auth)" />
+      <Stack.Screen name="(tabs)" />
+      <Stack.Screen name="property/[id]" options={{ headerShown: true }} />
+    </Stack>
   );
 }
 
 export default function RootLayout() {
   return (
     <AuthProvider>
-      <RootLayoutNav />
+      <FavoritesProvider>
+        <RootLayoutNav />
+      </FavoritesProvider>
     </AuthProvider>
   );
 }

@@ -1,9 +1,11 @@
 import { View, Text, Image, TouchableOpacity, StyleSheet } from 'react-native';
 import { Property } from '../services/properties';
+import { FavoriteButton } from './FavoriteButton';
 
 type Props = {
   property: Property;
   onPress: () => void;
+  isFavorite?: boolean;
 };
 
 export function PropertyCard({ property, onPress }: Props) {
@@ -11,13 +13,18 @@ export function PropertyCard({ property, onPress }: Props) {
 
   return (
     <TouchableOpacity style={styles.card} onPress={onPress}>
-      {property.photos.length > 0 ? (
-        <Image source={{ uri: property.photos[0].url }} style={styles.image} />
-      ) : (
-        <View style={[styles.image, styles.placeholder]}>
-          <Text style={styles.placeholderText}>Pas de photo</Text>
+      <View style={styles.imageContainer}>
+        {property.photos.length > 0 ? (
+          <Image source={{ uri: property.photos[0].url }} style={styles.image} />
+        ) : (
+          <View style={[styles.image, styles.placeholder]}>
+            <Text style={styles.placeholderText}>Pas de photo</Text>
+          </View>
+        )}
+        <View style={styles.favoriteOverlay}>
+          <FavoriteButton propertyId={property.id} />
         </View>
-      )}
+      </View>
       <View style={styles.info}>
         <Text style={styles.title} numberOfLines={1}>{property.title}</Text>
         <Text style={styles.location}>{property.quartier ? `${property.quartier}, ` : ''}{property.city}</Text>
@@ -44,9 +51,11 @@ const styles = StyleSheet.create({
     shadowRadius: 4,
     shadowOffset: { width: 0, height: 2 },
   },
+  imageContainer: { position: 'relative' },
   image: { width: '100%', height: 160, backgroundColor: '#eee' },
   placeholder: { justifyContent: 'center', alignItems: 'center' },
   placeholderText: { color: '#999' },
+  favoriteOverlay: { position: 'absolute', top: 10, right: 10 },
   info: { padding: 12 },
   title: { fontSize: 16, fontWeight: '600', marginBottom: 4 },
   location: { fontSize: 13, color: '#666', marginBottom: 6 },

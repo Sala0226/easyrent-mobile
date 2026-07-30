@@ -3,6 +3,7 @@ import {
   View, Text, TextInput, FlatList, StyleSheet,
   TouchableOpacity, ScrollView, ActivityIndicator,
 } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
 import { getProperties, Property, SearchFilters } from '../../services/properties';
 import { PropertyCard } from '../../components/PropertyCard';
@@ -47,6 +48,7 @@ export default function SearchScreen() {
   }, [city, selectedType, furnished, wifiAvailable, parking]);
 
   return (
+    <SafeAreaView style={styles.container} edges={['top']}>
     <View style={styles.container}>
       <View style={styles.searchBar}>
         <TextInput
@@ -60,19 +62,19 @@ export default function SearchScreen() {
         </TouchableOpacity>
       </View>
 
-      <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.filtersRow} contentContainerStyle={styles.filtersContent}>
-        {PROPERTY_TYPES.map((t) => (
-          <FilterChip
-            key={t.value}
-            label={t.label}
-            active={selectedType === t.value}
-            onPress={() => setSelectedType(selectedType === t.value ? null : t.value)}
-          />
-        ))}
-        <FilterChip label="Meublé" active={furnished} onPress={() => setFurnished(!furnished)} />
-        <FilterChip label="Wifi" active={wifiAvailable} onPress={() => setWifiAvailable(!wifiAvailable)} />
-        <FilterChip label="Parking" active={parking} onPress={() => setParking(!parking)} />
-      </ScrollView>
+     <View style={styles.filtersRow}>
+  {PROPERTY_TYPES.map((t) => (
+    <FilterChip
+      key={t.value}
+      label={t.label}
+      active={selectedType === t.value}
+      onPress={() => setSelectedType(selectedType === t.value ? null : t.value)}
+    />
+  ))}
+  <FilterChip label="Meublé" active={furnished} onPress={() => setFurnished(!furnished)} />
+  <FilterChip label="Wifi" active={wifiAvailable} onPress={() => setWifiAvailable(!wifiAvailable)} />
+  <FilterChip label="Parking" active={parking} onPress={() => setParking(!parking)} />
+</View>
 
       {isLoading ? (
         <View style={styles.centered}>
@@ -103,6 +105,7 @@ export default function SearchScreen() {
         />
       )}
     </View>
+    </SafeAreaView>
   );
 }
 
@@ -118,8 +121,14 @@ const styles = StyleSheet.create({
     borderRadius: 8, justifyContent: 'center',
   },
   searchButtonText: { color: '#fff', fontWeight: '600' },
-  filtersRow: { backgroundColor: '#fff', paddingBottom: 12 },
-  filtersContent: { paddingHorizontal: 16, gap: 8 },
+  filtersRow: {
+  backgroundColor: '#fff',
+  flexDirection: 'row',
+  flexWrap: 'wrap',
+  paddingHorizontal: 16,
+  paddingBottom: 12,
+  gap: 8,
+},
   centered: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40 },
   emptyText: { textAlign: 'center', color: '#999', fontSize: 15 },
   list: { padding: 16 },
