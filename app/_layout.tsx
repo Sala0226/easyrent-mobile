@@ -25,6 +25,8 @@ function RootLayoutNav() {
       <Stack.Screen name="(auth)" />
       <Stack.Screen name="(tabs)" />
       <Stack.Screen name="property/[id]" options={{ headerShown: true }} />
+      <Stack.Screen name="property/edit/[id]"
+  options={{ headerShown: true, title: 'Modifier l\'annonce' }}/>
     </Stack>
   );
 }

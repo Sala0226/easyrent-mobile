@@ -14,6 +14,7 @@ export type Property = {
   furnished: boolean;
   wifiAvailable: boolean;
   parking: boolean;
+  ownerId: string;
   photos: { id: string; url: string }[];
   createdAt: string;
 };
@@ -61,4 +62,22 @@ export async function getProperties(filters?: SearchFilters): Promise<Property[]
 export async function getPropertyById(id: string): Promise<Property> {
   const response = await api.get(`/properties/${id}`);
   return response.data;
+}
+
+export async function deletePropertyPhoto(photoId: string) {
+  const response = await api.delete(`/properties/photos/${photoId}`);
+  return response.data;
+}
+
+export async function updateProperty(id: string, data: Partial<CreatePropertyInput>): Promise<Property> {
+  const response = await api.patch(`/properties/${id}`, data);
+  return response.data;
+}
+
+export async function deleteProperty(id: string): Promise<void> {
+  await api.delete(`/properties/${id}`);
+}
+
+export async function addPropertyPhoto(propertyId: string, url: string): Promise<void> {
+  await api.post(`/properties/${propertyId}/photos`, { url });
 }

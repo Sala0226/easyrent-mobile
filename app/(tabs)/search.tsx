@@ -5,9 +5,11 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useRouter } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { getProperties, Property, SearchFilters } from '../../services/properties';
 import { PropertyCard } from '../../components/PropertyCard';
 import { FilterChip } from '../../components/FilterChip';
+import { colors, radius, spacing } from '../../constants/theme';
 
 const PROPERTY_TYPES = [
   { label: 'Chambre', value: 'CHAMBRE' },
@@ -32,11 +34,11 @@ export default function SearchScreen() {
     setHasSearched(true);
     try {
       const filters: SearchFilters = {
-        city: city || undefined,
+        city: city.trim() || undefined,
         type: selectedType || undefined,
-        furnished: furnished || undefined,
-        wifiAvailable: wifiAvailable || undefined,
-        parking: parking || undefined,
+        furnished: furnished ? true : undefined,
+        wifiAvailable: wifiAvailable ? true : undefined,
+        parking: parking ? true : undefined,
       };
       const data = await getProperties(filters);
       setResults(data);
@@ -48,88 +50,140 @@ export default function SearchScreen() {
   }, [city, selectedType, furnished, wifiAvailable, parking]);
 
   return (
-    <SafeAreaView style={styles.container} edges={['top']}>
-    <View style={styles.container}>
-      <View style={styles.searchBar}>
-        <TextInput
-          style={styles.input}
-          placeholder="Ville (ex: Dakar)"
-          value={city}
-          onChangeText={setCity}
-        />
-        <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
-          <Text style={styles.searchButtonText}>Rechercher</Text>
-        </TouchableOpacity>
-      </View>
-
-     <View style={styles.filtersRow}>
-  {PROPERTY_TYPES.map((t) => (
-    <FilterChip
-      key={t.value}
-      label={t.label}
-      active={selectedType === t.value}
-      onPress={() => setSelectedType(selectedType === t.value ? null : t.value)}
-    />
-  ))}
-  <FilterChip label="Meublé" active={furnished} onPress={() => setFurnished(!furnished)} />
-  <FilterChip label="Wifi" active={wifiAvailable} onPress={() => setWifiAvailable(!wifiAvailable)} />
-  <FilterChip label="Parking" active={parking} onPress={() => setParking(!parking)} />
-</View>
-
-      {isLoading ? (
-        <View style={styles.centered}>
-          <ActivityIndicator size="large" color="#5B21B6" />
-        </View>
-      ) : (
-        <FlatList
-          data={results}
-          keyExtractor={(item) => item.id}
-          contentContainerStyle={styles.list}
-          renderItem={({ item }) => (
-            <PropertyCard
-              property={item}
-              onPress={() => router.push(`/property/${item.id}`)}
+    <SafeAreaView style={styles.safeArea} edges={['top']}>
+      <View style={styles.container}>
+        {/* Header Bleu Style EasyHome */}
+        <View style={styles.header}>
+          <View style={styles.searchBar}>
+            <Ionicons name="search" size={18} color={colors.textSecondary} />
+            <TextInput
+              style={styles.input}
+              placeholder="Rechercher une ville, un quartier..."
+              placeholderTextColor={colors.textSecondary}
+              value={city}
+              onChangeText={setCity}
+              onSubmitEditing={handleSearch}
+              returnKeyType="search"
             />
-          )}
-          ListEmptyComponent={
-            hasSearched ? (
-              <View style={styles.centered}>
-                <Text style={styles.emptyText}>Aucun résultat pour ces critères</Text>
-              </View>
-            ) : (
-              <View style={styles.centered}>
-                <Text style={styles.emptyText}>Lance une recherche pour voir les annonces</Text>
-              </View>
-            )
-          }
-        />
-      )}
-    </View>
+          </View>
+          <TouchableOpacity style={styles.searchButton} onPress={handleSearch}>
+            <Text style={styles.searchButtonText}>Filtrer</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Ligne des filtres horizontaux */}
+<View style={styles.filtersRow}>
+          {PROPERTY_TYPES.map((t) => (
+            <FilterChip
+              key={t.value}
+              label={t.label}
+              active={selectedType === t.value}
+              onPress={() => setSelectedType(selectedType === t.value ? null : t.value)}
+            />
+          ))}
+          <FilterChip label="Meublé" active={furnished} onPress={() => setFurnished(!furnished)} />
+          <FilterChip label="Wifi" active={wifiAvailable} onPress={() => setWifiAvailable(!wifiAvailable)} />
+          <FilterChip label="Parking" active={parking} onPress={() => setParking(!parking)} />
+        </View>
+
+        {/* Liste des résultats */}
+        {isLoading ? (
+          <View style={styles.centered}>
+            <ActivityIndicator size="large" color={colors.primary} />
+          </View>
+        ) : (
+          <FlatList
+            data={results}
+            keyExtractor={(item) => item.id}
+            contentContainerStyle={styles.list}
+            renderItem={({ item }) => (
+              <PropertyCard
+                property={item}
+                onPress={() => router.replace(`/property/${item.id}` as any)}
+              />
+            )}
+            ListEmptyComponent={
+              hasSearched ? (
+                <View style={styles.centered}>
+                  <Ionicons name="search-outline" size={40} color={colors.border} />
+                  <Text style={styles.emptyText}>Aucun résultat pour ces critères</Text>
+                </View>
+              ) : (
+                <View style={styles.centered}>
+                  <Ionicons name="options-outline" size={40} color={colors.border} />
+                  <Text style={styles.emptyText}>Lance une recherche pour voir les annonces</Text>
+                </View>
+              )
+            }
+          />
+        )}
+      </View>
     </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F9FAFB' },
-  searchBar: { flexDirection: 'row', padding: 16, gap: 8, backgroundColor: '#fff' },
+  safeArea: { flex: 1, backgroundColor: colors.primary },
+  container: { flex: 1, backgroundColor: colors.background },
+  header: {
+    backgroundColor: colors.primary,
+    borderBottomLeftRadius: radius.xl,
+    borderBottomRightRadius: radius.xl,
+    paddingHorizontal: spacing.md,
+    paddingTop: spacing.sm,
+    paddingBottom: spacing.lg,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  searchBar: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    backgroundColor: colors.surface,
+    borderRadius: radius.md,
+    paddingHorizontal: spacing.md,
+    height: 48,
+  },
   input: {
-    flex: 1, borderWidth: 1, borderColor: '#ddd', borderRadius: 8,
-    padding: 12, fontSize: 15,
+    flex: 1,
+    fontSize: 14,
+    color: colors.textPrimary,
+    height: '100%',
   },
   searchButton: {
-    backgroundColor: '#5B21B6', paddingHorizontal: 16,
-    borderRadius: 8, justifyContent: 'center',
+    backgroundColor: colors.surface,
+    paddingHorizontal: spacing.md,
+    height: 48,
+    borderRadius: radius.md,
+    justifyContent: 'center',
+    alignItems: 'center',
   },
-  searchButtonText: { color: '#fff', fontWeight: '600' },
   filtersRow: {
-  backgroundColor: '#fff',
-  flexDirection: 'row',
-  flexWrap: 'wrap',
-  paddingHorizontal: 16,
-  paddingBottom: 12,
-  gap: 8,
-},
-  centered: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40 },
-  emptyText: { textAlign: 'center', color: '#999', fontSize: 15 },
-  list: { padding: 16 },
+    backgroundColor: colors.surface,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.md,
+    gap: 8,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  searchButtonText: { color: colors.primary, fontWeight: '600', fontSize: 14 },
+  filtersWrapper: {
+    backgroundColor: colors.surface,
+    paddingVertical: spacing.sm,
+    borderBottomWidth: 1,
+    borderBottomColor: colors.border,
+  },
+  filtersContent: { 
+    paddingHorizontal: spacing.md, 
+    paddingRight: 24,
+    gap: spacing.sm, 
+    alignItems: 'center',
+  },
+  centered: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 40, gap: 10 },
+  emptyText: { textAlign: 'center', color: colors.textSecondary, fontSize: 14 },
+  list: { padding: spacing.md, paddingBottom: spacing.xl },
 });

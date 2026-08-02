@@ -20,7 +20,7 @@ export default function FavoritesScreen() {
         renderItem={({ item }) => (
           <PropertyCard
             property={item.property}
-            onPress={() => router.push(`/property/${item.property.id}`)}
+            onPress={() => router.replace(`/property/${item.property.id}` as any)}
           />
         )}
         ListEmptyComponent={

@@ -1,4 +1,5 @@
 import { TouchableOpacity, Text, StyleSheet } from 'react-native';
+import { colors, radius, spacing, typography } from '../constants/theme';
 
 type Props = {
   label: string;
@@ -11,6 +12,7 @@ export function FilterChip({ label, active, onPress }: Props) {
     <TouchableOpacity
       style={[styles.chip, active && styles.chipActive]}
       onPress={onPress}
+      activeOpacity={0.8}
     >
       <Text style={[styles.label, active && styles.labelActive]}>{label}</Text>
     </TouchableOpacity>
@@ -19,17 +21,17 @@ export function FilterChip({ label, active, onPress }: Props) {
 
 const styles = StyleSheet.create({
   chip: {
-    paddingHorizontal: 14,
-    paddingVertical: 8,
-    borderRadius: 20,
+    paddingHorizontal: spacing.md,
+    paddingVertical: spacing.sm,
+    borderRadius: radius.full,
     borderWidth: 1,
-    borderColor: '#ddd',
-    backgroundColor: '#fff',
+    borderColor: colors.border,
+    backgroundColor: colors.surface,
   },
   chipActive: {
-    backgroundColor: '#5B21B6',
-    borderColor: '#5B21B6',
+    backgroundColor: colors.primary,
+    borderColor: colors.primary,
   },
-  label: { fontSize: 13, color: '#444' },
-  labelActive: { color: '#fff', fontWeight: '600' },
+  label: { ...typography.caption, color: colors.textSecondary },
+  labelActive: { color: colors.textOnPrimary, fontWeight: '600' },
 });

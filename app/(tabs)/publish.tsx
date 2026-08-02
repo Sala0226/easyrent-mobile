@@ -6,6 +6,7 @@ import {
 import { useRouter } from 'expo-router';
 import { createProperty } from '../../services/properties';
 import { FilterChip } from '../../components/FilterChip';
+import { colors, radius, spacing, typography } from '../../constants/theme';
 
 const PROPERTY_TYPES = [
   { label: 'Chambre', value: 'CHAMBRE' },
@@ -60,7 +61,7 @@ export default function PublishScreen() {
           text: 'Voir l\'annonce',
           onPress: () => {
             resetForm();
-            router.push(`/property/${newProperty.id}`);
+            router.replace(`/property/${newProperty.id}` as any);
           },
         },
       ]);
@@ -92,7 +93,7 @@ export default function PublishScreen() {
       <Text style={styles.header}>Publier une annonce</Text>
 
       <Text style={styles.label}>Titre *</Text>
-      <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder="Studio meublé à Sacré-Cœur" />
+      <TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder="Studio meublé à Sacré-Cœur" placeholderTextColor={colors.textSecondary} />
 
       <Text style={styles.label}>Description *</Text>
       <TextInput
@@ -100,18 +101,19 @@ export default function PublishScreen() {
         value={description}
         onChangeText={setDescription}
         placeholder="Décris le logement..."
+        placeholderTextColor={colors.textSecondary}
         multiline
         numberOfLines={4}
       />
 
       <Text style={styles.label}>Adresse *</Text>
-      <TextInput style={styles.input} value={address} onChangeText={setAddress} placeholder="Rue 10 x Rue 15" />
+      <TextInput style={styles.input} value={address} onChangeText={setAddress} placeholder="Rue 10 x Rue 15" placeholderTextColor={colors.textSecondary} />
 
       <Text style={styles.label}>Ville *</Text>
-      <TextInput style={styles.input} value={city} onChangeText={setCity} placeholder="Dakar" />
+      <TextInput style={styles.input} value={city} onChangeText={setCity} placeholder="Dakar" placeholderTextColor={colors.textSecondary} />
 
       <Text style={styles.label}>Quartier</Text>
-      <TextInput style={styles.input} value={quartier} onChangeText={setQuartier} placeholder="Sacré-Cœur" />
+      <TextInput style={styles.input} value={quartier} onChangeText={setQuartier} placeholder="Sacré-Cœur" placeholderTextColor={colors.textSecondary} />
 
       <Text style={styles.label}>Type de logement *</Text>
       <View style={styles.chipsRow}>
@@ -131,6 +133,7 @@ export default function PublishScreen() {
         value={price}
         onChangeText={setPrice}
         placeholder="150000"
+        placeholderTextColor={colors.textSecondary}
         keyboardType="numeric"
       />
 
@@ -140,6 +143,7 @@ export default function PublishScreen() {
         value={surface}
         onChangeText={setSurface}
         placeholder="25"
+        placeholderTextColor={colors.textSecondary}
         keyboardType="numeric"
       />
 
@@ -147,26 +151,46 @@ export default function PublishScreen() {
 
       <View style={styles.switchRow}>
         <Text style={styles.switchLabel}>Meublé</Text>
-        <Switch value={furnished} onValueChange={setFurnished} />
+        <Switch
+          value={furnished}
+          onValueChange={setFurnished}
+          trackColor={{ true: colors.primary }}
+        />
       </View>
       <View style={styles.switchRow}>
         <Text style={styles.switchLabel}>Wifi disponible</Text>
-        <Switch value={wifiAvailable} onValueChange={setWifiAvailable} />
+        <Switch
+          value={wifiAvailable}
+          onValueChange={setWifiAvailable}
+          trackColor={{ true: colors.primary }}
+        />
       </View>
       <View style={styles.switchRow}>
         <Text style={styles.switchLabel}>Eau incluse</Text>
-        <Switch value={waterIncluded} onValueChange={setWaterIncluded} />
+        <Switch
+          value={waterIncluded}
+          onValueChange={setWaterIncluded}
+          trackColor={{ true: colors.primary }}
+        />
       </View>
       <View style={styles.switchRow}>
         <Text style={styles.switchLabel}>Électricité incluse</Text>
-        <Switch value={electricityIncluded} onValueChange={setElectricityIncluded} />
+        <Switch
+          value={electricityIncluded}
+          onValueChange={setElectricityIncluded}
+          trackColor={{ true: colors.primary }}
+        />
       </View>
       <View style={styles.switchRow}>
         <Text style={styles.switchLabel}>Parking</Text>
-        <Switch value={parking} onValueChange={setParking} />
+        <Switch
+          value={parking}
+          onValueChange={setParking}
+          trackColor={{ true: colors.primary }}
+        />
       </View>
 
-      <TouchableOpacity style={styles.submitButton} onPress={handleSubmit} disabled={isSubmitting}>
+      <TouchableOpacity style={styles.submitButton} onPress={handleSubmit} disabled={isSubmitting} activeOpacity={0.8}>
         <Text style={styles.submitText}>{isSubmitting ? 'Publication...' : 'Publier l\'annonce'}</Text>
       </TouchableOpacity>
     </ScrollView>
@@ -174,26 +198,35 @@ export default function PublishScreen() {
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#fff' },
-  content: { padding: 20, paddingTop: 50, paddingBottom: 60 },
-  header: { fontSize: 22, fontWeight: '700', marginBottom: 20 },
-  label: { fontSize: 14, fontWeight: '600', marginTop: 14, marginBottom: 6, color: '#333' },
-  sectionTitle: { fontSize: 16, fontWeight: '700', marginTop: 24, marginBottom: 8 },
+  container: { flex: 1, backgroundColor: colors.background },
+  content: { padding: spacing.lg, paddingTop: spacing.xl * 2, paddingBottom: spacing.xl * 2 },
+  header: { ...typography.h2, color: colors.textPrimary, marginBottom: spacing.lg },
+  label: { ...typography.body, fontWeight: '600', marginTop: spacing.md, marginBottom: spacing.xs, color: colors.textPrimary },
+  sectionTitle: { ...typography.h3, color: colors.textPrimary, marginTop: spacing.xl, marginBottom: spacing.sm },
   input: {
-    borderWidth: 1, borderColor: '#ddd', borderRadius: 8,
-    padding: 12, fontSize: 15,
+    borderWidth: 1,
+    borderColor: colors.border,
+    borderRadius: radius.md,
+    padding: spacing.md,
+    fontSize: 15,
+    backgroundColor: colors.surface,
+    color: colors.textPrimary,
   },
-  textArea: { height: 90, textAlignVertical: 'top' },
-  chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  textArea: { height: 100, textAlignVertical: 'top' },
+  chipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: spacing.sm },
   switchRow: {
     flexDirection: 'row', justifyContent: 'space-between',
-    alignItems: 'center', paddingVertical: 10,
-    borderBottomWidth: 1, borderBottomColor: '#f0f0f0',
+    alignItems: 'center', paddingVertical: spacing.sm,
+    borderBottomWidth: 1, borderBottomColor: colors.border,
   },
-  switchLabel: { fontSize: 15 },
+  switchLabel: { ...typography.body, color: colors.textPrimary },
   submitButton: {
-    backgroundColor: '#5B21B6', padding: 16, borderRadius: 8,
-    alignItems: 'center', marginTop: 28,
+    backgroundColor: colors.primary,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    alignItems: 'center',
+    marginTop: spacing.xl,
+    elevation: 2,
   },
-  submitText: { color: '#fff', fontWeight: '600', fontSize: 16 },
+  submitText: { color: colors.textOnPrimary, fontWeight: '600', fontSize: 16 },
 });

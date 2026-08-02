@@ -1,7 +1,7 @@
 import axios from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
-const API_URL = 'http://192.168.68.182:3000';
+const API_URL = 'https://easyrent-backend.onrender.com';
 
 export const api = axios.create({
   baseURL: API_URL,

@@ -1,13 +1,14 @@
 import { TouchableOpacity, StyleSheet } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useFavorites } from '../contexts/FavoritesContext';
+import { colors, radius } from '../constants/theme';
 
 type Props = {
   propertyId: string;
   size?: number;
 };
 
-export function FavoriteButton({ propertyId, size = 24 }: Props) {
+export function FavoriteButton({ propertyId, size = 20 }: Props) {
   const { isFavorite, toggleFavorite } = useFavorites();
   const active = isFavorite(propertyId);
 
@@ -16,7 +17,7 @@ export function FavoriteButton({ propertyId, size = 24 }: Props) {
       <Ionicons
         name={active ? 'heart' : 'heart-outline'}
         size={size}
-        color={active ? '#DC2626' : '#666'}
+        color={active ? colors.danger : colors.textSecondary}
       />
     </TouchableOpacity>
   );
@@ -24,11 +25,11 @@ export function FavoriteButton({ propertyId, size = 24 }: Props) {
 
 const styles = StyleSheet.create({
   button: {
-    backgroundColor: '#fff',
-    borderRadius: 20,
+    backgroundColor: colors.surface,
+    borderRadius: radius.full,
     padding: 8,
-    elevation: 2,
-    shadowColor: '#000',
+    elevation: 3,
+    shadowColor: '#1A1A2E',
     shadowOpacity: 0.1,
     shadowRadius: 4,
   },

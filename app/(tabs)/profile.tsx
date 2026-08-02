@@ -1,49 +1,91 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ScrollView } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
 import { useAuth } from '../../contexts/AuthContext';
+import { colors, radius, spacing, typography } from '../../constants/theme';
 
 export default function ProfileScreen() {
   const { user, logout } = useAuth();
 
   return (
-    <View style={styles.container}>
+    <ScrollView style={styles.container} contentContainerStyle={styles.contentContainer}>
       <View style={styles.header}>
         <View style={styles.avatar}>
-          <Text style={styles.avatarText}>{user?.name?.charAt(0).toUpperCase()}</Text>
+          <Text style={styles.avatarText}>{user?.name?.charAt(0).toUpperCase() || 'U'}</Text>
         </View>
-        <Text style={styles.name}>{user?.name}</Text>
-        <Text style={styles.email}>{user?.email}</Text>
+        <Text style={styles.name}>{user?.name || 'Utilisateur'}</Text>
+        <Text style={styles.email}>{user?.email || 'email@example.com'}</Text>
       </View>
 
-      <View style={styles.infoSection}>
+      <View style={styles.section}>
+        <Text style={styles.sectionTitle}>Informations du compte</Text>
+        
         <View style={styles.infoRow}>
-          <Text style={styles.infoLabel}>Rôle</Text>
-          <Text style={styles.infoValue}>{user?.role}</Text>
+          <View style={styles.infoLeft}>
+            <Ionicons name="shield-outline" size={20} color={colors.primary} />
+            <Text style={styles.infoLabel}>Rôle</Text>
+          </View>
+          <Text style={styles.infoValue}>{user?.role || 'Membre'}</Text>
         </View>
       </View>
 
-      <TouchableOpacity style={styles.logoutButton} onPress={logout}>
+      <TouchableOpacity style={styles.logoutButton} onPress={logout} activeOpacity={0.8}>
+        <Ionicons name="log-out-outline" size={20} color={colors.surface} />
         <Text style={styles.logoutText}>Se déconnecter</Text>
       </TouchableOpacity>
-    </View>
+    </ScrollView>
   );
 }
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: '#F9FAFB', padding: 20, paddingTop: 60 },
-  header: { alignItems: 'center', marginBottom: 32 },
+  container: { flex: 1, backgroundColor: colors.background },
+  contentContainer: { padding: spacing.lg, paddingTop: spacing.xl * 2 },
+  header: { alignItems: 'center', marginBottom: spacing.xl },
   avatar: {
-    width: 80, height: 80, borderRadius: 40, backgroundColor: '#5B21B6',
-    justifyContent: 'center', alignItems: 'center', marginBottom: 12,
+    width: 86,
+    height: 86,
+    borderRadius: 43,
+    backgroundColor: colors.primary,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: spacing.md,
+    elevation: 3,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.15,
+    shadowRadius: 4,
   },
-  avatarText: { color: '#fff', fontSize: 32, fontWeight: '700' },
-  name: { fontSize: 20, fontWeight: '700' },
-  email: { fontSize: 14, color: '#666', marginTop: 4 },
-  infoSection: { backgroundColor: '#fff', borderRadius: 12, padding: 16, marginBottom: 24 },
-  infoRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  infoLabel: { color: '#666' },
-  infoValue: { fontWeight: '600' },
+  avatarText: { color: colors.textOnPrimary, fontSize: 32, fontWeight: '700' },
+  name: { ...typography.h2, color: colors.textPrimary, marginBottom: 2 },
+  email: { ...typography.caption, color: colors.textSecondary },
+  
+  section: {
+    backgroundColor: colors.surface,
+    borderRadius: radius.lg,
+    padding: spacing.md,
+    marginBottom: spacing.xl,
+    borderWidth: 1,
+    borderColor: colors.border,
+  },
+  sectionTitle: { ...typography.h3, color: colors.textPrimary, marginBottom: spacing.md },
+  infoRow: { 
+    flexDirection: 'row', 
+    justifyContent: 'space-between', 
+    alignItems: 'center',
+    paddingVertical: spacing.sm,
+  },
+  infoLeft: { flexDirection: 'row', alignItems: 'center', gap: spacing.sm },
+  infoLabel: { ...typography.body, color: colors.textSecondary },
+  infoValue: { ...typography.body, fontWeight: '600', color: colors.textPrimary },
+  
   logoutButton: {
-    backgroundColor: '#DC2626', padding: 16, borderRadius: 8, alignItems: 'center',
+    backgroundColor: colors.danger,
+    flexDirection: 'row',
+    justifyContent: 'center',
+    alignItems: 'center',
+    gap: spacing.sm,
+    padding: spacing.md,
+    borderRadius: radius.md,
+    elevation: 2,
   },
-  logoutText: { color: '#fff', fontWeight: '600', fontSize: 16 },
+  logoutText: { color: colors.surface, fontWeight: '600', fontSize: 16 },
 });
